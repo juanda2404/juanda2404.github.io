@@ -1,18 +1,24 @@
 /* Plantilla de CV personal — Práctica 11 Git
-   Paleta azul cielo */
+   Tema oscuro "Midnight Sky": azul medianoche + acentos azul cielo */
 
 :root {
-  --sky-50: #f0f9ff;
-  --sky-100: #e0f2fe;
-  --sky-200: #bae6fd;
+  /* Fondos */
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #16223b;
+  --border: rgba(56, 189, 248, 0.18);
+
+  /* Texto */
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --heading: #f1f5f9;
+
+  /* Acentos azul cielo */
   --sky-300: #7dd3fc;
   --sky-400: #38bdf8;
   --sky-500: #0ea5e9;
   --sky-600: #0284c7;
-  --sky-700: #0369a1;
-  --sky-900: #0c4a6e;
-  --text: #1e293b;
-  --muted: #64748b;
+  --violet: #818cf8;
 }
 
 *,
@@ -26,7 +32,11 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   color: var(--text);
-  background: linear-gradient(160deg, var(--sky-100) 0%, var(--sky-50) 45%, #ffffff 100%);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(129, 140, 248, 0.14), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
@@ -34,10 +44,21 @@ body {
   max-width: 820px;
   margin: 2.5rem auto;
   padding: 2.5rem;
-  background: #fff;
+  background: rgba(17, 26, 46, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  border-top: 6px solid var(--sky-400);
-  box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.cv::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--sky-400), var(--violet));
 }
 
 /* ---------- Cabecera ---------- */
@@ -47,7 +68,7 @@ body {
   align-items: center;
   margin-bottom: 2.25rem;
   padding-bottom: 1.75rem;
-  border-bottom: 2px solid var(--sky-100);
+  border-bottom: 1px solid var(--border);
 }
 
 .cv-photo {
@@ -55,15 +76,15 @@ body {
   height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #fff;
-  box-shadow: 0 0 0 4px var(--sky-300), 0 8px 20px rgba(14, 165, 233, 0.25);
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 3px var(--sky-400), 0 0 30px rgba(56, 189, 248, 0.35);
   flex-shrink: 0;
 }
 
 .cv-intro h1 {
   margin: 0 0 0.25rem;
   font-size: 2rem;
-  color: var(--sky-900);
+  color: var(--heading);
   letter-spacing: -0.02em;
 }
 
@@ -71,7 +92,7 @@ body {
   margin: 0 0 0.75rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--sky-600);
+  color: var(--sky-400);
 }
 
 .cv-bio {
@@ -90,7 +111,7 @@ body {
   margin: 0 0 1rem;
   padding-left: 0.85rem;
   font-size: 1.2rem;
-  color: var(--sky-900);
+  color: var(--heading);
 }
 
 .cv-section h2::before {
@@ -101,7 +122,7 @@ body {
   bottom: 0.2em;
   width: 4px;
   border-radius: 4px;
-  background: var(--sky-400);
+  background: linear-gradient(180deg, var(--sky-400), var(--violet));
 }
 
 .cv-section ul {
@@ -111,6 +132,7 @@ body {
 
 .cv-section li {
   margin-bottom: 0.5rem;
+  color: var(--muted);
 }
 
 .cv-section li::marker {
@@ -118,7 +140,7 @@ body {
 }
 
 .cv-section strong {
-  color: var(--sky-700);
+  color: var(--sky-300);
 }
 
 /* ---------- Grid de habilidades ---------- */
@@ -140,19 +162,19 @@ body {
   text-align: center;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--sky-900);
-  background: linear-gradient(135deg, var(--sky-100), var(--sky-200));
-  border: 1px solid var(--sky-200);
+  color: var(--sky-300);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.04));
+  border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .skills-grid li:hover {
   transform: translateY(-4px);
-  color: #fff;
-  background: linear-gradient(135deg, var(--sky-400), var(--sky-600));
-  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.3);
+  color: #0b1120;
+  background: linear-gradient(135deg, var(--sky-300), var(--sky-500));
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
 }
 
 /* ---------- Botón de contacto ---------- */
@@ -160,18 +182,18 @@ body {
   display: inline-block;
   margin-top: 0.5rem;
   padding: 0.6rem 1.4rem;
-  background: var(--sky-500);
+  background: linear-gradient(135deg, var(--sky-400), var(--sky-600));
   color: #fff;
   text-decoration: none;
   border-radius: 999px;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
-  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-contact:hover {
-  background: var(--sky-700);
   transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(56, 189, 248, 0.55);
 }
 
 /* ---------- Móvil ---------- */
